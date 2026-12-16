@@ -74,6 +74,17 @@ python -m hw1.tsne
 
 The verifier checks two training anchors against their deterministic 784-neighbor sets using exact modular arithmetic. After both refined fits, the cover verifier replays disjoint training assignments and certifies the minimum training cover within each saved bank using private positive examples. The t-SNE command uses the saved refined hybrid and official test images. Figure coordinates and classification counts are saved under `hw1_results/`, and the figure is saved to `hw1_report/figures/tsne.pdf`.
 
+## Audit the full six-step candidate pool
+
+The original 2,920-plane refined centroid run uses the assignment's uncovered-anchor selection rule. On the same 60,000 certified candidate planes, the separate relaxed set-cover audit certifies an interval from 1,664 to 2,075 planes. The 2,075-plane bank passes the full training sign check and reaches 97.13% with the previously fitted decoder settings.
+
+```bash
+python -m hw1.verify_candidate_pool --bank hw1_results/candidate_pool_bank.npz
+python -m hw1.evaluate_candidate_pool
+```
+
+Run the refined centroid configuration first to save its decoder settings. Pool selection uses only training images. The evaluation command checks all training signs and scores the selected bank on the official test. Use `--upper-only` for a faster feasibility check that skips the lower-bound certificate.
+
 ## Source layout
 
 ```text
