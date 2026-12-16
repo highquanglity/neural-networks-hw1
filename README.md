@@ -64,14 +64,15 @@ python -m hw1 --method hybrid --hull-steps 6 --decoder anchor \
 
 Each run writes `model.npz` and `metrics.json`. The metrics include coverage, other-class rejection checks, plane counts, and the validation or test confusion matrix. For a single-digit training smoke test, pass `--classes 0` and use a separate output directory.
 
-## Verify the exact affine examples and plot margins
+## Audit the affine examples, saved covers, and class margins
 
 ```bash
 python -m hw1.verify_affine
+python -m hw1.verify_cover
 python -m hw1.tsne
 ```
 
-The verifier checks two training anchors against their deterministic 784-neighbor sets using exact modular arithmetic. The t-SNE command uses the saved refined hybrid and official test images. Figure coordinates and classification counts are saved under `hw1_results/`, and the figure is saved to `hw1_report/figures/tsne.pdf`.
+The verifier checks two training anchors against their deterministic 784-neighbor sets using exact modular arithmetic. After both refined fits, the cover verifier replays disjoint training assignments and certifies the minimum training cover within each saved bank using private positive examples. The t-SNE command uses the saved refined hybrid and official test images. Figure coordinates and classification counts are saved under `hw1_results/`, and the figure is saved to `hw1_report/figures/tsne.pdf`.
 
 ## Source layout
 
@@ -86,6 +87,7 @@ hw1/
   decoding.py   Anchor and translation-aware ambiguity decoder
   evaluate.py   Training sign checks and evaluation metrics
   verify_affine.py  Exact affine-span witnesses
+  verify_cover.py   Exact minimum subsets of the saved banks
   tsne.py           Class-margin t-SNE entry point
   __init__.py   Package marker
 ```
